@@ -6,14 +6,15 @@ const initialState = {
     selectedSlot: null,
     booking: null
 }
- const SlotBookingSlice = createSlice({
+const SlotBookingSlice = createSlice({
     name: "slotBooking",
     initialState,
     reducers: {
-        selectDoctor: (state, initialState) => {
+        selectDoctor: (state = initialState, action) => {
+            state.selectedDoctor=action.payload.value;
 
         }
     }
 })
-export const {selectDoctor} =SlotBookingSlice.actions
+export const { selectDoctor } = SlotBookingSlice.actions
 export default SlotBookingSlice.reducer

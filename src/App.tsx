@@ -1,7 +1,7 @@
 
 import './App.css'
 import { FindDoctor } from './components/findDoctor'
-import { ChatBot } from './components/chatbot'
+// import { ChatBot } from './components/chatbot'
 import { BookOppointment } from './components/bookOppointment'
 import { Provider } from 'react-redux'
 import { store } from './components/store/store'

@@ -1,14 +1,14 @@
 import { FaSearch } from "react-icons/fa"
 import { doctors } from "./doctorsList"
-import { useState } from "react"
+import { useState,useEffect } from "react"
 import { FaBell } from "react-icons/fa"
-import { BookOppointment } from "./bookOppointment"
+// import { BookOppointment } from "./bookOppointment"
 import { useNavigate } from "react-router-dom"
 
 export const FindDoctor = () => {
-    const [doctorsList, setDoctorsList] = useState(doctors);
+    const [doctorsList, setDoctorsList] = useState(doctors);//setDoctorsList
     const [filterDoctors, setFilterDoctors] = useState(doctors);
-    const [isOpenPopup,setIsopenPopup] =useState(false)
+    // const [isOpenPopup,setIsopenPopup] =useState(false)
     const navigate =useNavigate()
     const getInitials = (name: string) => {
         return name
@@ -41,6 +41,9 @@ export const FindDoctor = () => {
 // setIsopenPopup(true)
 navigate(`/booking/${id}`)
     }
+    useEffect(()=>{
+setDoctorsList(doctors)
+    },[])
     return (<>
     <div className="flex flex-col h-screen bg-light-500 mx-auto max-w-md ">
         <div className="rounded bg-green-300 border-2 p-2 flex justify-between item-center">
