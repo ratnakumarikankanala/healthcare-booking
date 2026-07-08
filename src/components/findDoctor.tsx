@@ -2,10 +2,14 @@ import { FaSearch } from "react-icons/fa"
 import { doctors } from "./doctorsList"
 import { useState } from "react"
 import { FaBell } from "react-icons/fa"
+import { BookOppointment } from "./bookOppointment"
+import { useNavigate } from "react-router-dom"
 
 export const FindDoctor = () => {
     const [doctorsList, setDoctorsList] = useState(doctors);
-    const [filterDoctors, setFilterDoctors] = useState(doctors)
+    const [filterDoctors, setFilterDoctors] = useState(doctors);
+    const [isOpenPopup,setIsopenPopup] =useState(false)
+    const navigate =useNavigate()
     const getInitials = (name: string) => {
         return name
             .split(" ")
@@ -33,7 +37,12 @@ export const FindDoctor = () => {
             return "Busy"
         }
     }
-    return (<div className="flex flex-col h-screen bg-light-500 mx-auto max-w-md ">
+    const openBooknowPopup =(id:number)=>{
+// setIsopenPopup(true)
+navigate(`/booking/${id}`)
+    }
+    return (<>
+    <div className="flex flex-col h-screen bg-light-500 mx-auto max-w-md ">
         <div className="rounded bg-green-300 border-2 p-2 flex justify-between item-center">
             <div>
             <p className="font-bold text-white">Find Doctor</p>
@@ -62,12 +71,17 @@ export const FindDoctor = () => {
                     </div>
                     <div className="flex w-full justify-between">
                         <p>{doctor.fee}/visit</p>
-                        <button className="border rounded border-gray-200 p-1 font-bold">Book Now</button>
+                        <button className={` ${doctor.available ? " border rounded bg-blue-300 p-1" : "border rounded bg-gray-300 p-1 disable"} `}  disabled={!doctor.available} onClick={()=>openBooknowPopup(doctor.id)}>Book Now</button>
                     </div>
 
                 </div>
             )
         }) : <p className="text-red-500 font-bold text-center">NO Doctors Found</p>
         }
-    </div>)
+    </div>
+   {/* {isOpenPopup && <BookOppointment/>}  */}
+    </>
+   
+    
+)
 }
